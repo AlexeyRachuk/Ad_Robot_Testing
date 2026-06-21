@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Замер скорости интернета</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Локальный замер</p>
+          <h1>Скорость интернета</h1>
+        </div>
+        <div class="status-pill" id="cacheStatus">История загружается</div>
+      </header>
+
+      <section class="panel measure-panel" aria-labelledby="measureTitle">
+        <div class="section-head">
+          <h2 id="measureTitle">Новый замер</h2>
+          <div class="request-count">10 запросов подряд</div>
+        </div>
+
+        <form id="measureForm" class="measure-form">
+          <label class="field wide-field">
+            <span>URL</span>
+            <input
+              id="targetUrl"
+              name="targetUrl"
+              type="url"
+              required
+              placeholder="https://example.com/big-file.bin"
+              autocomplete="off"
+            >
+          </label>
+
+          <label class="field">
+            <span>Пример</span>
+            <select id="exampleSelect">
+              <option value="">Выбрать пример</option>
+            </select>
+          </label>
+
+          <button id="submitButton" class="primary-button" type="submit">
+            Запустить замер
+          </button>
+        </form>
+
+        <div id="loader" class="loader hidden" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loaderText">Идет замер</span>
+        </div>
+
+        <p id="errorBox" class="error-box hidden"></p>
+      </section>
+
+      <section class="result-grid" id="resultGrid" aria-live="polite">
+        <article class="metric">
+          <span class="metric-label">Скорость</span>
+          <strong id="downloadSpeed">-</strong>
+          <small id="downloadMeta">Нет данных</small>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Объем</span>
+          <strong id="totalVolume">-</strong>
+          <small>скачано за тест</small>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Среднее время</span>
+          <strong id="averageTime">-</strong>
+          <small>на download-запрос</small>
+        </article>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="historyTitle">
+        <div class="section-head">
+          <h2 id="historyTitle">Последние замеры</h2>
+          <button id="refreshHistory" class="ghost-button" type="button">Обновить</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>URL</th>
+                <th>Скорость</th>
+                <th>Объем</th>
+                <th>Среднее</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td colspan="5" class="empty-cell">История пока пустая</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
